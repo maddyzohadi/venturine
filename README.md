@@ -271,6 +271,9 @@ The planned architecture is 12 skills and 6 agents, delivered in phases: shared 
 
 ## Help, bugs and feature requests
 
+Tried Venturine? You're welcome to share how it went in the [feedback discussion](https://github.com/maddyzohadi/venturine/discussions/14). It's optional, and "it didn't work for me" is useful too.
+
+
 - **Something broke or a result looks wrong:** open a [bug report](https://github.com/maddyzohadi/venturine/issues/new?template=bug_report.yml). For a wrong label, citation or calculation, use the [evidence or calculation issue](https://github.com/maddyzohadi/venturine/issues/new?template=evidence_or_calculation_issue.yml) form.
 - **An idea for a feature:** open a [feature request](https://github.com/maddyzohadi/venturine/issues/new?template=feature_request.yml).
 - **A security problem:** do not use a public issue. Follow [SECURITY.md](SECURITY.md).
