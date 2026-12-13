@@ -2,13 +2,71 @@
   <img src="assets/logo.svg" alt="Venturine logo" width="96" />
 </p>
 
-# Venturine
+<h1 align="center">Venturine</h1>
 
-Evidence-labeled startup analysis for Claude Code: validate an idea, size a market, study competitors, and test the economics, with claims labeled by how well they are supported and arithmetic done by a reproducible calculator.
+<p align="center"><b>Startup validation for Claude Code that shows its work.</b><br>
+Claims are labeled by how well they are supported, and the arithmetic runs through a calculator you can re-run.</p>
 
-Venturine is a Claude Code plugin made of skills and agents for founders and independent builders. It is built around two habits: label what you actually know versus what you assume, and compute numbers with a reproducible calculator instead of doing arithmetic in prose.
+<p align="center">
+  <a href="https://github.com/maddyzohadi/venturine/releases"><img src="https://img.shields.io/github/v/release/maddyzohadi/venturine" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/maddyzohadi/venturine" alt="Apache-2.0 license"></a>
+  <a href="https://github.com/maddyzohadi/venturine/actions/workflows/test-calculator.yml"><img src="https://img.shields.io/github/actions/workflow/status/maddyzohadi/venturine/test-calculator.yml?branch=main&label=tests" alt="Test workflow status"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/python-3.9%2B-3776AB" alt="Requires Python 3.9 or newer"></a>
+</p>
 
-> **Status: v0.3.1.** Venturine is early software and its analysis is AI-generated, so check anything that matters. See the [roadmap](docs/roadmap.md) for what is shipped and what is planned.
+<p align="center">
+  <img src="assets/demo.gif" alt="Terminal recording of the Venturine calculator on fictional SlotKeeper inputs" width="800" />
+</p>
+
+The recording is a real run of `scripts/calculate.py` on the fictional [SlotKeeper](examples/saas-demo/README.md) inputs in the table below.
+
+## Quick start
+
+In Claude Code:
+
+```text
+/plugin marketplace add maddyzohadi/venturine
+/plugin install venturine@venturine-marketplace
+```
+
+Then describe an idea:
+
+```text
+Use the Venturine idea-validator skill to evaluate this hypothetical idea:
+a US business selling niche AI automation workflow kits to small accounting
+firms, with a $15,000 startup budget. State your assumptions.
+```
+
+You need Claude Code with plugin support and Python 3.9 or newer. Python runs the calculators and the handoff validator. Claude Code asks permission before a calculator runs. The calculator only does arithmetic: no network, and it does not read or write files. More detail is in the full quick start further down.
+
+## What the output looks like
+
+From the recorded [SlotKeeper worked example](examples/saas-demo/README.md). SlotKeeper is a made-up company with fictional inputs, used to show how Venturine handles weak evidence.
+
+| Calculator result | Value |
+|---|---|
+| Contribution margin ($49 price, $9 variable cost) | $40.00 per clinic per month |
+| Gross margin | 81.63% |
+| Operating break-even ($2,100 fixed: $1,200 plus $900 acquisition spend) | 53 clinics |
+| Customer acquisition cost ($900 spend, 6 clinics) | $150.00 |
+| Lifetime value ($40 monthly contribution, 4% monthly churn) | $1,000.00 |
+
+The 53-clinic figure is operating break-even. The calculator sets `acquisition_included` to false and says per-customer acquisition cost is not included. Loaded break-even for these inputs was rejected, because the $150 acquisition cost is larger than the $40 margin.
+
+The run labeled inputs FOUNDER_PROVIDED, ASSUMPTION, DERIVED or UNKNOWN. Willingness to pay, competitors and industry market size stayed UNKNOWN, because no source was examined. A regional TAM of $588,000 a year was only DERIVED from the founder's assumed 1,000 clinics. The run ranked which assumptions to test first. The idea validator returned **INSUFFICIENT EVIDENCE** rather than a go or no-go. [Read the full report](examples/saas-demo/report.md).
+
+## Why use it
+
+- **Evidence labels, not vibes.** Claims are labeled VERIFIED, PARTIALLY_SUPPORTED, UNVERIFIED, CONTRADICTED, FOUNDER_PROVIDED, DERIVED, ASSUMPTION, UNKNOWN or NOT_APPLICABLE ([definitions](docs/evidence-terminology.md)).
+- **Reproducible numbers.** Margins, CAC, LTV, break-even, runway and forecasts run through a standard-library Python calculator that echoes its inputs.
+- **A second opinion built in.** Review agents check the evidence and argue the strongest case against the conclusion. They are AI passes, not human audits.
+- **Least privilege.** No agent has shell access, and there is no telemetry.
+
+12 skills and 6 agents cover intake, idea validation, market and competitor research, unit economics, forecasting, pricing, customer discovery, go-to-market, assumption tracking and reporting.
+
+> **Status: v0.3.1.** Venturine is early software and its analysis is AI-generated, so check anything that matters. See the [roadmap](docs/roadmap.md).
+
+---
 
 ## Who it is for
 
@@ -262,7 +320,7 @@ schemas/          JSON Schema for the handoff format
 scripts/          calculator, forecasting calculator, handoff validator, and command-line interfaces
 tests/            calculator and repository tests
 docs/             security, evidence terminology, competitive landscape, examples, roadmap, release process and notes, repository settings, commit metadata
-assets/           logo and social preview image
+assets/           logo, demo recording and social preview image
 ```
 
 ## Roadmap
