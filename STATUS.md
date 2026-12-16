@@ -1,11 +1,11 @@
 # Status
 
-Branch: `cursor/readme-visitor-demo-4881`
+Branch: `cursor/directory-bundle-c4e9`
 
-Done: README top rewritten from the draft after checking it against the repo. `assets/demo.gif` is an asciinema recording of a real `scripts/calculate.py` run on the fictional SlotKeeper inputs (363 KB). Full test suite: 557 tests OK.
+Done: Directory edition at `directory/venturine/` for an unverified-org submission. Skills, agents, formulas, handoff spec, and license are in that folder. Calculator programs stay at the repository root. Full test suite: 574 tests OK, including `tests/test_directory_bundle.py`.
 
-Pending: CI on https://github.com/maddyzohadi/venturine/pull/17. Description, homepage and topics were not applied.
+Pending: Owner review of the capability loss (no engine-validated calculation, no handoff validator, no receipt) before any directory resubmission. PR not merged.
 
-Issues: GitHub returned HTTP 403 `Resource not accessible by integration` for repository settings (`administration=write` required). Description, homepage and the 12 existing topics are unchanged. Draft PR #11 is already merged; it was not modified.
+Issues: `claude plugin validate . --strict` and `claude plugin validate directory/venturine --strict` both passed (CLI 2.1.153). That command does not check the directory file-type rules.
 
-Next action: confirm the Tests and Validate workflows on PR #17 pass.
+Next action: Open the PR. After the owner accepts the loss, submit `directory/venturine` (the main tree URL only after merge). Verified Organization status is still required to list the calculator programs.
