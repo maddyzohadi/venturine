@@ -5,6 +5,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ## [Unreleased]
 
 ### Added
+- **Directory edition.** `directory/venturine/` is a separate plugin folder for Anthropic's plugin directory. It keeps the 12 skills and 6 agents, the handoff specification, and the calculator formulas in Markdown. A figure worked out from those formulas is labeled "manual calculation, not engine-validated". The calculator programs stay at the repository root and are unchanged. The root marketplace still installs the full plugin.
 - **SlotKeeper worked example** in `examples/saas-demo/`: a recorded run on an invented company, with evidence labels, an assumption ledger and nine re-runnable calculator receipts. Every input is hypothetical, no web search was used, and the report is PRELIMINARY because no re-audit followed the review. A short `CLAUDE.md` of project instructions was added too. No skill, agent or calculator changed.
 
 ### Changed

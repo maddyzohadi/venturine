@@ -1,0 +1,18 @@
+{
+  "name": "venturine",
+  "description": "Evidence-backed skills and agents for startup validation, market intelligence, and financial analysis. This directory edition documents the formulas and labels arithmetic it performs as manual calculation, not engine-validated. The calculator programs are in the full plugin at the repository root.",
+  "version": "0.3.1",
+  "author": {
+    "name": "Maddy Zohadi"
+  },
+  "repository": "https://github.com/maddyzohadi/venturine",
+  "homepage": "https://github.com/maddyzohadi/venturine",
+  "license": "Apache-2.0",
+  "keywords": [
+    "startup",
+    "market-research",
+    "business-intelligence",
+    "financial-analysis",
+    "founder-tools"
+  ]
+}
